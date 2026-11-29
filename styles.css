@@ -1,0 +1,1087 @@
+/*Background global */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #323544 0%, #14151b 100%);
+    margin: 0;
+    min-height: 100vh;
+    background-color: #14151b; 
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;    
+
+  /* efeito de degrade animado */
+  background-image: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.03) 40%,
+    transparent 70%
+    );
+  background-size: 200% 200%;
+  animation: ondaBranca 10s ease-in-out infinite;
+
+}
+ @keyframes ondaBranca {
+  0% {
+    background-position: 0% 0%;     /* Canto superior esquerdo */
+  }
+  25% {
+    background-position: 100% 0%;   /* Canto superior direito */
+  }
+  50% {
+    background-position: 100% 100%; /* Canto inferior direito */
+  }
+  75% {
+    background-position: 0% 100%;   /* Canto inferior esquerdo */
+  }
+  100% {
+    background-position: 0% 0%;     /* Volta ao início para fechar o círculo */
+  }
+}
+/*==================================
+            TELA LOGIN
+  ================================== */
+
+/*container de login*/ 
+.caixa-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  transition: all 1s ease;
+}
+
+/* formulario login */
+.form .form_front {
+  background-color: #262930;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  position: absolute;
+  backface-visibility: hidden;
+  padding: 65px 45px;
+  border-radius: 15px;
+  box-shadow: inset 2px 2px 10px rgba(0,0,0,1),
+  inset -1px -1px 5px rgba(255, 255, 255, 0.6);
+}
+
+/* formulario cadastrar */
+.form .form_back {
+  background-color: #262930;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  position: absolute;
+  backface-visibility: hidden;
+  transform: rotateY(-180deg);
+  padding: 65px 45px;
+  border-radius: 15px;
+  box-shadow: inset 2px 2px 10px rgba(0,0,0,1),
+  inset -1px -1px 5px rgba(255, 255, 255, 0.6);
+}
+
+.form_details {
+  font-size: 25px;
+  font-weight: 600;
+  padding-bottom: 10px;
+  color: white;
+}
+
+.input {
+  width: 245px;
+  min-height: 45px;
+  color: #fff;
+  outline: none;
+  transition: 0.35s;
+  padding: 0px 7px;
+  background-color: #212121;
+  border-radius: 6px;
+  border: 2px solid #212121;
+  box-shadow: 6px 6px 10px rgba(0,0,0,1),
+  1px 1px 10px rgba(255, 255, 255, 0.6);
+}
+
+.input::placeholder {
+  color: #999;
+}
+
+.input:focus.input::placeholder {
+  transition: 0.3s;
+  opacity: 0;
+}
+
+.input:focus {
+  transform: scale(1.05);
+  box-shadow: 6px 6px 10px rgba(0,0,0,1),
+  1px 1px 10px rgba(255, 255, 255, 0.6),
+  inset 2px 2px 10px rgba(0,0,0,1),
+  inset -1px -1px 5px rgba(255, 255, 255, 0.6);
+}
+
+.btn {
+  padding: 10px 35px;
+  cursor: pointer;
+  background-color: #212121;
+  border-radius: 6px;
+  border: 2px solid #212121;
+  box-shadow: 6px 6px 10px rgba(0,0,0,1),
+  1px 1px 10px rgba(255, 255, 255, 0.6);
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  transition: 0.35s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 6px 6px 10px rgba(0,0,0,1),
+  1px 1px 10px rgba(255, 255, 255, 0.6),
+  inset 2px 2px 10px rgba(0,0,0,1),
+  inset -1px -1px 5px rgba(255, 255, 255, 0.6);
+}
+
+.btn:focus {
+  transform: scale(1.05);
+  box-shadow: 6px 6px 10px rgba(0,0,0,1),
+  1px 1px 10px rgba(255, 255, 255, 0.6),
+  inset 2px 2px 10px rgba(0,0,0,1),
+  inset -1px -1px 5px rgba(255, 255, 255, 0.6);
+}
+
+.form .switch {
+  font-size: 13px;
+  color: white;
+}
+
+.form .switch .signup_tog {
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.tela-login #signup_toggle {
+  display: none;
+}
+
+.tela-login #signup_toggle:checked + .form {
+  transform: rotateY(-180deg);
+}
+
+/* logo e botão de menu*/
+.botaomenu {
+  position: fixed;
+  top: 50px;
+  left: 50px;
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  
+  width: fit-content;
+  height: auto;              
+  padding: 12px 20px;       
+  gap: 15px;                
+  
+  background-color: #131418; 
+  border: 1px solid #383D47; 
+  border-radius: 12px;       
+  
+  text-decoration: none;    
+  color: #FFFFFF;       
+  text-align: center;     
+  font-family: sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: 0.2s;
+}
+
+.botaomenu img {
+  width: 100px;             
+  height: 100px;
+  object-fit: contain;
+}
+
+/* Efeito roxo ao passar o mouse */
+.botaomenu:hover {
+  border-color: #8B3DFF;
+  transform: scale(1.03);
+}
+
+/* =========================================
+   RODAPÉ (FOOTER)
+   ========================================= */
+.rodape {
+  position:fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #181920;
+  border-top: 2px solid #8a2be2;
+  padding: 15px 20px;
+  margin-top: 0px;
+  text-align: center;
+}
+
+.links-rodape {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 0%;
+}
+
+.links-rodape a {
+  color: #a8a8b3;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.links-rodape a:hover {
+  color: #8a2be2;
+}
+
+.copyright {
+  color: #666;
+  font-size: 12px;
+}
+
+/* ===========================
+       FIM TELA LOGIN
+==============================*/
+
+/* ===========================
+      TELA LOJA
+   ===========================*/
+
+   /* =========================================
+   CABEÇALHO DA LOJA
+   ========================================= */
+.cabecalho {
+  width: 100%;
+  background: linear-gradient(180deg, #323544 0%, #1e2029 100%);
+  border-bottom: 3px solid #8a2be2;
+  padding: 0 30px 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  box-sizing: border-box;
+  position: fixed; top: 0; left: 0;
+  
+}
+
+.cabecalho-esquerda,
+.cabecalho-direita {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+/* Área de Login no canto esquerdo */
+.area-logar {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  margin-top: 10px;
+  gap: 5px;
+
+}
+
+.area-logar img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: invert(1);
+}
+
+.icone-perfil {
+  width: 42px;
+  height: 42px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: top;
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.area-logar span {
+  background-color: #d9d9d9;
+  color: #000000;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* Abas superiores (Meus pedidos, suporte, sobre) */
+.aba-menu {
+  background: linear-gradient(180deg, #ffffff 0%, #c4c4c4 100%);
+  color: #000000;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 18px 22px;
+  border-radius: 0 0 15px 15px;
+  transition: 0.2s;
+}
+
+.aba-menu:hover {
+  background: #8a2be2;
+  color: #ffffff;
+}
+
+/* Centro com as duas imagens da logo */
+.cabecalho-centro {
+  padding-top: 10px;
+}
+
+.logo-completa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logoloja {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logotxtloja {
+  height: 75px;
+  object-fit: contain;
+}
+
+/* =========================================
+   BARRA DE FERRAMENTAS ( PESQUISA, CALENDÁRIO)
+   ========================================= */
+   .barra-ferramentas {
+    width: 100%;
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    box-sizing: border-box;
+  }
+  
+  .btn-ferramenta {
+    background-color: #1e2029;
+    color: #ffffff;
+    border: 2px solid #323544;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+  }
+
+  .btn-ferramenta img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: b;
+  }
+
+  .btn-ferramenta:hover {
+    border-color: #8a2be2;
+    color: #8a2be2;
+  }
+  
+  .barra-pesquisa {
+    flex: 1;
+    width: 700px;
+    height: 60px;
+    max-width: 700px;
+    display: flex;
+    align-items: center;
+    background-color: #FFFFFF;
+    border: 2px solid #323544;
+    border-radius: 12px;
+    padding: 4px 15px;
+    transition: 0.3s;
+    top: 20px;
+  }
+
+  .barra-pesquisa img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    
+  }
+  
+  .barra-pesquisa:focus-within {
+    border-color: #8a2be2;
+  }
+  
+  .barra-pesquisa input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #000000;
+    font-size: 15px;
+    padding: 8px;
+  }
+  
+  .barra-pesquisa button {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  
+  body.pagina-loja {
+    display: block !important;
+    padding-top: 120px !important;
+  }
+  
+  /* =========================================
+   JOGO EM DESTAQUE
+   ========================================= */
+.secao-destaque {
+  max-width: 950px;
+  margin: 20px auto 40px auto;
+  padding: 0 20px;
+}
+
+.banner-destaque {
+  background-color: #1e2029;
+  border: 2px solid #8a2be2;
+  border-radius: 16px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+.img-destaque {
+  width: 440px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.info-destaque {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tag-destaque {
+  background-color: #8a2be2;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+.info-destaque h2 {
+  margin: 0;
+  font-size: 26px;
+  color: #ffffff;
+}
+
+.descricao-destaque {
+  margin: 0;
+  color: #a8a8b3;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rodape-destaque {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.preco-destaque {
+  font-size: 24px;
+  font-weight: bold;
+  color: #00ff88;
+}
+
+.btn-comprar-destaque {
+  background-color: #8a2be2;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 12px 24px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.btn-comprar-destaque:hover {
+  background-color: #6c1bb8;
+  transform: scale(1.03);
+}
+
+/* =========================================
+   GRADE DE CARDS DE JOGOS
+   ========================================= */
+.secao-catalogo {
+  max-width: 1000px;
+  margin: 0 auto 80px auto;
+  padding: 0 20px;
+}
+
+.titulo-secao {
+  font-size: 22px;
+  color: #ffffff;
+  border-left: 4px solid #8a2be2;
+  padding-left: 12px;
+  margin-bottom: 20px;
+}
+
+.grade-jogos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card-jogo {
+  width: 215px;
+  background-color: #1e2029;
+  border: 1px solid #323544;
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s;
+}
+
+.card-jogo:hover {
+  border-color: #8a2be2;
+  transform: translateY(-5px);
+}
+
+.card-jogo img {
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.card-jogo h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.preco-card {
+  font-size: 18px;
+  font-weight: bold;
+  color: #00ff88;
+}
+
+.btn-comprar-card {
+  width: 100%;
+  text-align: center;
+  background-color: #8a2be2;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 9px 0;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.btn-comprar-card:hover {
+  background-color: #6c1bb8;
+}
+
+/* =========================================
+   BANNER DE AVISO PARA LOGIN
+   ========================================= */
+   .secao-aviso-login {
+    max-width: 850px;
+    margin: 0 auto 70px auto;
+    padding: 0 20px;
+  }
+  
+  .banner-aviso-login {
+    background-color: #050507;
+    border: 2px solid #8a2be2;
+    border-radius: 25px;
+    padding: 25px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+  
+  .banner-aviso-login:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.4);
+  }
+  
+  .balao-texto-login {
+    background-color: #46484c;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.4;
+    padding: 18px 25px;
+    border-radius: 16px;
+  }
+  
+  .img-isaac {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  
+  /* =========================================
+   RODAPÉ COMPLETO DA LOJA 
+   ========================================= */
+.rodape-completo {
+  width: 100%;
+  background: linear-gradient(180deg, #1b1d24 0%, #111217 100%);
+  border-top: 2px solid #2e313d;
+  padding: 35px 20px;
+  margin-top: 50px;
+  box-sizing: border-box;
+}
+
+.rodape-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.rodape-coluna {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rodape-titulo {
+  background: linear-gradient(180deg, #3a3d46 0%, #272930 100%);
+  color: #b5b8c2;
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+  padding: 10px 15px;
+  border-radius: 12px;
+}
+
+.rodape-box {
+  background-color: #21232b;
+  border-radius: 14px;
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rodape-borda-roxa {
+  border: 2px solid #8a2be2;
+}
+
+.rodape-copy {
+  flex: 1;
+  min-width: 240px;
+  margin-top: 46px; 
+}
+
+.rodape-copy p {
+  margin: 0;
+  color: #d4d6de;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.rodape-box ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.rodape-box li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.rodape-box li a:hover {
+  color: #8a2be2;
+}
+
+.rodape-logo {
+  flex: 0 0 180px;
+  align-items: center;
+  margin-top: 46px;
+}
+
+.rodape-logo img {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* =========================================
+              FIM TELA PRINCIPAL
+   ========================================= */
+
+/* =========================================
+               Pagina do jogo
+   ========================================= */
+.container-jogo {
+  width: 95%;
+  max-width: 1300px;
+  margin: 40px auto 60px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.card-detalhe-jogo {
+  background-color: #1e2029;
+  border: 2px solid #8a2be2;
+  border-radius: 18px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column; /* Coloca o banner em cima e as informações embaixo */
+  gap: 35px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.coluna-banner {
+  width: 1.3;
+}
+
+.banner-jogo-img {
+  width: 100%;
+  height: 360px; /* Altura proporcional para ficar bem retangular (16:9) */
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #323544;
+  background-color: #14151b;
+  display: block;
+}
+
+.coluna-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.titulo-jogo-destaque {
+  margin: 0;
+  font-size: 30px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #262930;
+  padding: 15px 22px;
+  border-radius: 12px;
+  border-left: 5px solid #8a2be2;
+}
+
+.descricao-jogo {
+  margin: 0;
+  color: #b5b8c2;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.barra-compra-jogo {
+  background-color: #14151b;
+  border: 1px solid #323544;
+  border-radius: 14px;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.preco-jogo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffffff;
+  white-space: nowrap; /* Impede o R$ e o valor de quebrarem em duas linhas */
+}
+
+.btn-comprar-agora {
+  background-color: #8a2be2;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 16px 48px; /* Botão bem maior e mais chamativo */
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.btn-comprar-agora:hover {
+  background-color: #6c1bb8;
+  transform: scale(1.03);
+}
+
+.topo-jogo {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 28px !important;
+  width: 90% !important;
+}
+
+.coluna-banner {
+  width: 55% !important;
+  flex: none !important;
+}
+
+.coluna-info {
+  width: 45% !important;
+  flex: none !important;
+}
+
+/* =========================================
+   rodape tela jogo
+   ========================================= */
+.rodape-simples {
+  width: 100%;
+  background-color: #14151b;
+  border-top: 2px solid #323544;
+  padding: 25px 0;
+  margin-top: 50px;
+  display: flex;
+  justify-content: center; /* Centraliza na horizontal */
+  align-items: center;     /* Centraliza na vertical */
+}
+
+.rodape-logo-central {
+display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  padding: 10px 25px;
+  border-radius: 15px;
+  border: 2px solid transparent;
+  transition: 0.3s;
+}
+
+.rodape-logo-central:hover {
+  border-color: #8a2be2;
+  background-color: #1e2029;
+  transform: scale(1.04);
+}
+
+.footer-icone {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.footer-texto {
+  height: 55px;
+  object-fit: contain;
+}
+
+body.pagina-loja {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  padding-top: 120px !important;
+}
+
+
+/* =========================================
+   TELA DE MEUS PEDIDOS (HISTÓRICO)
+   ========================================= */
+   .container-pedidos {
+    width: 95%;
+    max-width: 1000px;
+    margin: 40px auto 70px auto;
+    min-height: 55vh;
+    box-sizing: border-box;
+  }
+  
+  .tag-historico {
+    background-color: #262930;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    width: fit-content;
+    margin-bottom: 18px;
+    border-left: 4px solid #8a2be2;
+  }
+  
+  .lista-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  
+  .card-historico {
+    background-color: #1e2029;
+    border: 2px solid #8a2be2;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+  }
+  
+  .historico-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+  
+  .historico-capa {
+    width: 145px;
+    height: 195px;
+    object-fit: cover;
+    border-radius: 10px;
+    background-color: #14151b;
+    border: 1px solid #323544;
+    flex-shrink: 0;
+  }
+  
+  .historico-centro {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .historico-titulo {
+    margin: 0;
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffffff;
+  }
+  
+  .historico-key {
+    background-color: #ffffff;
+    color: #000000;
+    font-family: monospace;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding: 8px 20px;
+    border-radius: 10px;
+  }
+  
+  .historico-status-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .badge-cinza {
+    background-color: #b5b8c2;
+    color: #14151b;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 14px;
+    border-radius: 12px;
+    width: fit-content;
+  }
+  
+  .badge-branco {
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 16px;
+    border-radius: 12px;
+    width: fit-content;
+  }
+  
+  .historico-direita {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .label-id {
+    color: #b5b8c2;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  
+  .badge-id {
+    background-color: #14151b;
+    color: #ffffff;
+    border: 1px solid #323544;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 6px 16px;
+    border-radius: 12px;
+  }
+  
+  .historico-instrucao {
+    background-color: #5c5f66;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px 16px;
+    border-radius: 8px;
+    line-height: 1.4;
+  }
+  

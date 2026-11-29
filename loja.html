@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Loja Funny keys</title>
+</head>
+<body class="pagina-loja">
+        <header class="cabecalho">
+            <!-- Lado Esquerdo: Logar e Meus Pedidos -->
+            <div class="cabecalho-esquerda">
+              <a href="telalogin.html" class="area-logar">
+                    <img src="Assets/perfil.png" alt="Perfil" class="img-perfil">
+                    <span>logar</span>
+              </a>
+              <a href="historico.html" class="aba-menu">Meus pedidos</a>
+            </div>
+          
+            <!-- Centro: logo -->
+            <div class="cabecalho-centro">
+              <a class="logo-completa">
+                <img src="funny/funnylogo.png" alt="Ícone Funny Keys" class="logoloja">
+                <img src="funny/funnytexto.png" alt="Funny Keys" class="logotxtloja">
+              </a>
+            </div>
+          
+            <!-- Lado Direito: Suporte e Sobre (enfeite) -->
+            <div class="cabecalho-direita">
+              <a  class="aba-menu">suporte</a>
+              <a  class="aba-menu">sobre</a>
+            </div>
+          </header>
+          <div class="barra-ferramentas">
+
+            <form action="/buscar" method="GET" class="barra-pesquisa">
+              <input type="text" name="q" placeholder="Pesquisar na loja">
+              <button type="submit">
+                <img src="Assets/lupa.png" alt="lupa">
+              </button>
+            </form>
+          
+            <!-- Botão Calendário (enfeite)-->
+            <button type="button" class="btn-ferramenta" title="Lançamentos">
+                <img src="Assets/calendario.png" alt="Calendário">
+            </button>
+          </div>
+
+     <!-- =========================================
+     JOGO EM DESTAQUE (BANNER PRINCIPAL)
+     ========================================= -->
+<section class="secao-destaque">
+  <div class="banner-destaque">
+    <img src="banner-jogo.jpg" alt="Jogo em Destaque" class="img-destaque">
+    
+    <div class="info-destaque">
+      <span class="tag-destaque">EM DESTAQUE</span>
+      <h2>Nome do Jogo Principal</h2>
+      <p class="descricao-destaque">
+        Explore um mundo aberto incrível, enfrente chefes épicos e desbloqueie habilidades únicas. Ativação imediata via Steam Key.
+      </p>
+      <div class="rodape-destaque">
+        <span class="preco-destaque">R$ 149,90</span>
+        <a href="jogo.html" class="btn-comprar-destaque">Ver Jogo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================
+     CATÁLOGO DE JOGOS (CARDS)
+     ========================================= -->
+<section class="secao-catalogo">
+  <h2 class="titulo-secao">Jogos Disponíveis</h2>
+
+  <div class="grade-jogos">
+    <!-- Card 1 -->
+    <div class="card-jogo">
+      <img src="capa-jogo1.jpg" alt="Jogo 1">
+      <h3>Hollow Knight</h3>
+      <span class="preco-card">R$ 46,99</span>
+      <a href="jogo.html" class="btn-comprar-card">Comprar</a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card-jogo">
+      <img src="capa-jogo2.jpg" alt="Jogo 2">
+      <h3>Celeste</h3>
+      <span class="preco-card">R$ 36,99</span>
+      <a href="#" class="btn-comprar-card">Comprar</a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card-jogo">
+      <img src="capa-jogo3.jpg" alt="Jogo 3">
+      <h3>Cuphead</h3>
+      <span class="preco-card">R$ 36,99</span>
+      <a href="#" class="btn-comprar-card">Comprar</a>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card-jogo">
+      <img src="capa-jogo4.jpg" alt="Jogo 4">
+      <h3>Dead Cells</h3>
+      <span class="preco-card">R$ 47,49</span>
+      <a href="#" class="btn-comprar-card">Comprar</a>
+    </div>
+  </div>
+</section>
+
+  <!-- =========================================
+     BANNER DE CHAMADA PARA LOGIN
+     ========================================= -->
+<section class="secao-aviso-login">
+  <a href="telalogin.html" class="banner-aviso-login">
+    <div class="balao-texto-login">
+      Faça login para garantir descontos e receber notificações de novos jogos
+    </div>
+    <img src="Assets/isaac.png" alt="Isaac" class="img-isaac">
+  </a>
+</section>
+
+<!--===========================================
+      RODAPE
+  ============================================-->
+<footer class="rodape-completo">
+  <div class="rodape-container">
+    
+    <!-- Coluna 1: Direitos Autorais -->
+    <div class="rodape-box rodape-copy">
+      <p>
+        © 2026 Funny Keys Todos os direitos reservados. Este site e seu conteúdo são protegidos por leis de propriedade intelectual. O uso não autorizado de textos, imagens ou códigos é proibido.
+      </p>
+    </div>
+
+    <!-- Coluna 2: Perguntas Comuns -->
+    <div class="rodape-coluna">
+      <div class="rodape-titulo">Perguntas comuns</div>
+      <div class="rodape-box rodape-borda-roxa">
+        <ul>
+          <li><a href="#">"Como recebo minha chave digital?"</a></li>
+          <li><a href="#">"O código tem garantia de funcionamento?"</a></li>
+          <li><a href="#">"Quais são as formas de pagamento?"</a></li>
+          <li><a href="#">"Posso trocar se comprar errado?"</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Coluna 3: Redes Sociais -->
+    <div class="rodape-coluna">
+      <div class="rodape-titulo">REDES SOCIAIS</div>
+      <div class="rodape-box">
+        <ul>
+          <li><a href="https://instagram.com" target="_blank">Instagram: https://instagram.com</a></li>
+          <li><a href="https://tiktok.com" target="_blank">TikTok: https://tiktok.com</a></li>
+          <li><a href="https://youtube.com" target="_blank">YouTube: https://youtube.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Coluna 4: Logo -->
+    <div class="rodape-box rodape-logo">
+      <img src="funny/funnylogo.png" alt="Logo Funny Keys">
+    </div>
+
+  </div>
+</footer>
+
+
+
+</body>
+</html>
